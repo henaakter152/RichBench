@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "richbench"
+version = "1.0.0"
+description = "An ultra-fast, local, terminal-based API benchmarking and performance analyzer tool."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "areczo Engineering Team" }]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "httpx[http2]>=0.28.0",
+    "rich>=13.9.0",
+    "typer>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+richbench = "richbench.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["richbench"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
